@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="600">
+    <title>O'zbekiston Ob-havo va Oltin Narxi</title>
+    <style>
+        :root { 
+            --main-bg: #0f172a; 
+            --card-bg: #1e293b; 
+            --gold: #fbbf24; 
+            --text-gray: #94a3b8; 
+            --sky: #38bdf8;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--main-bg); 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            text-align: center;
+        }
+        .header { margin-bottom: 40px; }
+        .date-box { 
+            color: var(--gold); 
+            font-size: 1.4rem; 
+            font-weight: bold;
+            margin-bottom: 5px; 
+            text-transform: capitalize; 
+        }
+        .time-label { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 25px; }
+        
+        .gold-card { 
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); 
+            border: 2px solid var(--gold); 
+            padding: 25px; 
+            border-radius: 20px; 
+            display: inline-block; 
+            min-width: 320px; 
+            margin-bottom: 40px; 
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.15); 
+        }
+        .gold-title { font-size: 0.85rem; color: var(--text-gray); text-transform: uppercase; letter-spacing: 1.5px; }
+        .gold-price { font-size: 2.8rem; font-weight: 800; color: white; margin: 10px 0; }
+        .gold-price span { font-size: 1rem; color: var(--gold); }
+        .gold-footer { color: #10b981; font-size: 0.85rem; font-weight: bold; }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 25px; 
+            max-width: 1300px; 
+            margin: 0 auto; 
+        }
+        .card { 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            padding: 20px; 
+            border: 1px solid #334155; 
+            transition: all 0.3s ease; 
+            text-align: left; 
+        }
+        .card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--gold); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .city-name { 
+            font-size: 1.4rem; 
+            margin: 0; 
+            border-bottom: 1px solid #334155; 
+            padding-bottom: 12px; 
+            color: var(--gold);
+        }
+        .weather-info { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            margin: 15px 0; 
+        }
+        .temp-big { font-size: 3rem; font-weight: 800; color: var(--sky); }
+        .status-text { 
+            color: #f8fafc; 
+            text-transform: capitalize; 
+            margin-bottom: 15px; 
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .details { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+            font-size: 0.9rem; 
+            color: var(--text-gray);
+            background: rgba(15, 23, 42, 0.5);
+            padding: 10px;
+            border-radius: 10px;
+        }
+        img { width: 90px; height: 90px; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="date-box">🗓️ <%= sana %></div>
+        <div class="time-label">Oxirgi yangilanish: <%= vaqt %></div>
+        
+        <div class="gold-card">
+            <div class="gold-title">Oltin narxi (O'zbekiston)</div>
+            <div class="gold-price"><%= oltin %> <span>SO'M</span></div>
+            <div class="gold-footer">📈 1 gramm (Au 999.9)</div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <% obhavo.forEach(data => { %>
+            <div class="card">
+                <h3 class="city-name"><%= data.shahar %></h3>
+                <div class="weather-info">
+                    <div class="temp-big"><%= data.temp %>°C</div>
+                    <img src="https://openweathermap.org/img/wn/<%= data.ikonka %>@2x.png" alt="icon">
+                </div>
+                <div class="status-text">ℹ️ <%= data.holat %></div>
+                <div class="details">
+                    <div>💧 Namlik: <%= data.namlik %>%</div>
+                    <div>💨 Shamol: <%= data.shamol %> m/s</div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+
+</body>
+</html>
